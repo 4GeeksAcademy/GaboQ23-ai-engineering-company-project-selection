@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitar Servicios | TrackFlow</title>
+  <meta name="description" content="Formulario para solicitar los servicios de logística 3PL de TrackFlow: almacenamiento, última milla y logística inversa.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="validation.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:ring-2 focus:ring-indigo-600">Saltar al contenido</a>
+
+  <header class="border-b border-slate-200 bg-white/95 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Principal">
+      <a href="index.html" class="flex items-center gap-2 rounded text-xl font-bold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-600">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Logotipo de TrackFlow">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/>
+        </svg>
+        TrackFlow
+      </a>
+      <a href="index.html" class="rounded px-4 py-2 text-sm font-medium hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-600">← Volver</a>
+    </nav>
+  </header>
+
+  <main id="contenido" class="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
+    <header class="mb-8">
+      <h1 class="text-3xl font-bold sm:text-4xl">Solicitar servicios</h1>
+      <p class="mt-2 text-slate-600">Completa este formulario y nos pondremos en contacto para conocer tu operación logística.</p>
+    </header>
+
+    <div id="success-banner" role="status" aria-live="polite" aria-hidden="true" class="mb-6 hidden rounded-lg bg-green-50 p-4 text-green-800 ring-1 ring-green-200">
+      <p class="font-semibold">✓ Validación completada</p>
+      <p class="text-sm">Envío simulado: los datos no se han enviado a TrackFlow.</p>
+      <dl id="application-summary" class="mt-4 space-y-2 text-sm"></dl>
+    </div>
+
+    <form id="application-form" method="post" class="space-y-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+
+      <fieldset class="border-b border-slate-200 pb-8">
+        <legend class="text-lg font-semibold text-slate-900">Contacto</legend>
+        <div class="mt-6 space-y-4">
+          <div>
+            <label for="contact-name" class="block text-sm font-medium text-slate-700">Nombre completo <span class="text-red-600" aria-label="requerido">*</span></label>
+            <input type="text" id="contact-name" name="contact-name" required class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-2 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2" placeholder="Juan García López">
+            <div id="error-contact-name" role="alert" class="hidden mt-1 text-sm text-red-600"></div>
+          </div>
+
+          <div>
+            <label for="brand-name" class="block text-sm font-medium text-slate-700">Nombre de la marca o empresa <span class="text-red-600" aria-label="requerido">*</span></label>
+            <input type="text" id="brand-name" name="brand-name" required class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-2 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2" placeholder="Mi E-commerce SL">
+            <div id="error-brand-name" role="alert" class="hidden mt-1 text-sm text-red-600"></div>
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-slate-700">Email corporativo <span class="text-red-600" aria-label="requerido">*</span></label>
+            <input type="email" id="email" name="email" required class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-2 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2" placeholder="nombre@empresa.com">
+            <div id="error-email" role="alert" class="hidden mt-1 text-sm text-red-600"></div>
+          </div>
+
+          <div>
+            <label for="phone" class="block text-sm font-medium text-slate-700">Teléfono <span class="text-red-600" aria-label="requerido">*</span></label>
+            <input type="tel" id="phone" name="phone" required class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-2 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2" placeholder="+34 976 123 456">
+            <div id="error-phone" role="alert" class="hidden mt-1 text-sm text-red-600"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="border-b border-slate-200 pb-8">
+        <legend class="text-lg font-semibold text-slate-900">Ubicación y Almacenes</legend>
+        <div class="mt-6 space-y-4">
+          <div>
+            <label for="market" class="block text-sm font-medium text-slate-700">Mercado principal <span class="text-red-600" aria-label="requerido">*</span></label>
+            <select id="market" name="market" required class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-2 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+              <option value="">Selecciona una opción</option>
+              <option value="US">Estados Unidos (US-LAX)</option>
+              <option value="ES">España (ES-ZAZ)</option>
+              <option value="BOTH">Ambos mercados</option>
+            </select>
+            <div id="error-market" role="alert" class="hidden mt-1 text-sm text-red-600"></div>
+          </div>
+
+          <div>
+            <fieldset class="mt-4" aria-required="true" aria-describedby="error-warehouses">
+              <legend class="text-sm font-medium text-slate-700">Almacenes requeridos <span class="text-red-600" aria-label="requerido">*</span></legend>
+              <div class="mt-2 space-y-2">
+                <label for="warehouse-us-lax" class="flex items-center gap-2">
+                  <input type="checkbox" id="warehouse-us-lax" name="warehouses" value="US-LAX" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+                  <span class="text-sm">Los Ángeles (US-LAX)</span>
+                </label>
+                <label for="warehouse-es-zaz" class="flex items-center gap-2">
+                  <input type="checkbox" id="warehouse-es-zaz" name="warehouses" value="ES-ZAZ" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+                  <span class="text-sm">Zaragoza (ES-ZAZ)</span>
+                </label>
+              </div>
+              <div id="error-warehouses" role="alert" class="hidden mt-2 text-sm text-red-600"></div>
+            </fieldset>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="border-b border-slate-200 pb-8">
+        <legend class="text-lg font-semibold text-slate-900">Volumen y Operación</legend>
+        <div class="mt-6 space-y-4">
+          <div>
+            <label for="monthly-orders" class="block text-sm font-medium text-slate-700">Pedidos mensuales estimados <span class="text-red-600" aria-label="requerido">*</span></label>
+            <input type="number" id="monthly-orders" name="monthly-orders" required min="1" class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-2 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2" placeholder="10000">
+            <div id="error-monthly-orders" role="alert" class="hidden mt-1 text-sm text-red-600"></div>
+          </div>
+
+          <div>
+            <label for="active-skus" class="block text-sm font-medium text-slate-700">Cantidad de SKUs activos <span class="text-red-600" aria-label="requerido">*</span></label>
+            <input type="number" id="active-skus" name="active-skus" required min="1" class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-2 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2" placeholder="500">
+            <div id="error-active-skus" role="alert" class="hidden mt-1 text-sm text-red-600"></div>
+          </div>
+
+          <div>
+            <label for="return-rate" class="block text-sm font-medium text-slate-700">Tasa estimada de devoluciones (%) <span class="text-red-600" aria-label="requerido">*</span></label>
+            <input type="number" id="return-rate" name="return-rate" required min="0" max="100" step="0.1" class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-2 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2" placeholder="20">
+            <p class="mt-1 text-xs text-slate-500">Rango típico de TrackFlow: 18%–25%</p>
+            <div id="error-return-rate" role="alert" class="hidden mt-1 text-sm text-red-600"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="border-b border-slate-200 pb-8">
+        <legend class="text-lg font-semibold text-slate-900">Transportistas Preferidos</legend>
+        <p class="mt-2 text-sm text-slate-600">Selecciona los transportistas con los que prefieres trabajar (opcional):</p>
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <label for="carrier-ups" class="flex items-center gap-2">
+            <input type="checkbox" id="carrier-ups" name="carriers" value="UPS" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+            <span class="text-sm font-mono">UPS</span>
+          </label>
+          <label for="carrier-fedex" class="flex items-center gap-2">
+            <input type="checkbox" id="carrier-fedex" name="carriers" value="FEDEX" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+            <span class="text-sm font-mono">FEDEX</span>
+          </label>
+          <label for="carrier-dhl-us" class="flex items-center gap-2">
+            <input type="checkbox" id="carrier-dhl-us" name="carriers" value="DHL_US" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+            <span class="text-sm font-mono">DHL_US</span>
+          </label>
+          <label for="carrier-local-us" class="flex items-center gap-2">
+            <input type="checkbox" id="carrier-local-us" name="carriers" value="LOCAL_US" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+            <span class="text-sm font-mono">LOCAL_US</span>
+          </label>
+          <label for="carrier-mrw" class="flex items-center gap-2">
+            <input type="checkbox" id="carrier-mrw" name="carriers" value="MRW" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+            <span class="text-sm font-mono">MRW</span>
+          </label>
+          <label for="carrier-seur" class="flex items-center gap-2">
+            <input type="checkbox" id="carrier-seur" name="carriers" value="SEUR" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+            <span class="text-sm font-mono">SEUR</span>
+          </label>
+          <label for="carrier-dhl-es" class="flex items-center gap-2">
+            <input type="checkbox" id="carrier-dhl-es" name="carriers" value="DHL_ES" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+            <span class="text-sm font-mono">DHL_ES</span>
+          </label>
+          <label for="carrier-local-es" class="flex items-center gap-2">
+            <input type="checkbox" id="carrier-local-es" name="carriers" value="LOCAL_ES" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+            <span class="text-sm font-mono">LOCAL_ES</span>
+          </label>
+        </div>
+        <div id="error-carriers" role="alert" class="hidden mt-2 text-sm text-red-600"></div>
+      </fieldset>
+
+      <fieldset class="border-b border-slate-200 pb-8">
+        <legend class="text-lg font-semibold text-slate-900">Cronograma</legend>
+        <div class="mt-6 space-y-4">
+          <div>
+            <label for="start-date" class="block text-sm font-medium text-slate-700">Fecha estimada de inicio <span class="text-red-600" aria-label="requerido">*</span></label>
+            <input type="date" id="start-date" name="start-date" required class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-2 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+            <div id="error-start-date" role="alert" class="hidden mt-1 text-sm text-red-600"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="border-b border-slate-200 pb-8">
+        <legend class="text-lg font-semibold text-slate-900">Notas Adicionales</legend>
+        <div class="mt-6">
+          <label for="notes" class="block text-sm font-medium text-slate-700">¿Algo más que debamos saber?</label>
+          <textarea id="notes" name="notes" rows="4" class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-2 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2" placeholder="Cuéntanos sobre tu operación, necesidades especiales o preguntas..."></textarea>
+          <div id="error-notes" role="alert" class="hidden mt-1 text-sm text-red-600"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-lg font-semibold text-slate-900">Términos</legend>
+        <div class="mt-6">
+          <label for="terms" class="flex items-start gap-3">
+            <input type="checkbox" id="terms" name="terms" required class="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2">
+            <span class="text-sm text-slate-700">Acepto la <a href="#" class="font-medium text-indigo-600 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-600">política de privacidad</a> y autorizo a TrackFlow a contactarme sobre esta solicitud.</span>
+          </label>
+          <div id="error-terms" role="alert" class="hidden mt-2 text-sm text-red-600"></div>
+        </div>
+      </fieldset>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:justify-end">
+        <button type="reset" class="rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-indigo-300">Limpiar</button>
+        <button type="submit" class="rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300">Enviar solicitud</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="mt-16 bg-slate-900 text-slate-300">
+    <section class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+      <header class="md:col-span-1">
+        <h2 class="text-lg font-semibold text-white">Contacto</h2>
+        <p class="mt-2 text-sm">TrackFlow · Fundada en 2009 en Los Ángeles.</p>
+      </header>
+      <address class="space-y-2 text-sm not-italic">
+        <p><strong class="text-white">Los Ángeles (US-LAX)</strong><br>Los Ángeles, California, EE. UU.</p>
+        <p><strong class="text-white">Zaragoza (ES-ZAZ)</strong><br>Zaragoza, Aragón, España</p>
+      </address>
+      <ul class="space-y-2 text-sm">
+        <li><a href="mailto:contacto@trackflow.example" class="rounded underline hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400">contacto@trackflow.example</a></li>
+        <li><a href="index.html" class="rounded underline hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400">Volver a inicio</a></li>
+      </ul>
+    </section>
+    <p class="border-t border-slate-700 px-4 py-4 text-center text-xs">© 2009–2026 TrackFlow. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>
