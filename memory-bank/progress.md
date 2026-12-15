@@ -10,6 +10,10 @@
 
 ## 2. En Curso
 - [ ] Apertura de Pull Request desde `feature/agent-memory-bank` hacia `main` con enlace directo a `AGENTS.md`.
+- [x] Implementación del sitio web público de TrackFlow en `./uis/website/`, con información corporativa y formulario de solicitud de servicios.
+- [x] Formulario público de solicitud de servicios con datos de contacto y operación.
+- [x] Validación accesible y resumen de envío simulado para el formulario público.
+- [ ] Conectar el formulario a un servicio de recepción de solicitudes.
 
 ## 3. Próximos Pasos (Backlog Técnico)
 1. **Modelo de datos unificado:** Definir esquemas para SKUs, inventario por almacén (`US-LAX` / `ES-ZAZ`), pedidos, envíos de los 8 transportistas y devoluciones.
